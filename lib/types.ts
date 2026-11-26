@@ -22,7 +22,7 @@ export type ProjectCategory =
 export interface Project {
   slug: string
   title: string
-  year: string
+  year?: string
   category: ProjectCategory
   role: string
   summary: string

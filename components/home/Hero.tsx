@@ -23,14 +23,14 @@ export function Hero() {
           id="hero-heading"
           className="mt-8 text-balance font-serif text-5xl leading-[1.05] tracking-tight md:text-6xl lg:text-7xl"
         >
-          Hallo, ik ben student en ik maak graag{' '}
-          <em className="text-signal">dingen die werken.</em>
+          Ik bouw graag digitale ervaringen die{' '}
+          <em className="text-signal">duidelijk werken.</em>
         </h1>
 
         <p className="mt-8 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
-          Ik ben [JOUW NAAM] en ik studeer [OPLEIDING] aan [SCHOOL]. Op deze
-          site stel ik mezelf voor en toon ik een paar projecten waar ik met
-          React, Next.js en C# aan gewerkt heb.
+          Ik ben Ömer Akdeniz, laatstejaarsstudent Graduaat Programmeren aan AP
+          Hogeschool. Ik woon in Lier en toon hier enkele professionele
+          webprojecten waaraan ik heb meegewerkt.
         </p>
 
         <div className="mt-10">

@@ -56,15 +56,4 @@ export const workPrinciples: WorkPrinciple[] = [
   },
 ]
 
-// Voeg hier items toe zodra je vrijwilligerswerk doet. Laat de lijst leeg om de melding "binnenkort meer" te tonen.
-export const volunteeringEntries: VolunteeringEntry[] = [
-  {
-    organization: '[ORGANISATIE]',
-    role: '[ROL]',
-    period: '[START] – heden',
-    description:
-      '[KORTE UITLEG OVER DE ORGANISATIE EN WAAROM JE ER VRIJWILLIGER BENT]',
-    activities: ['[WAT JE DOET]', '[WAT JE DOET]'],
-    url: '[URL ORGANISATIE]',
-  },
-]
+export const volunteeringEntries: VolunteeringEntry[] = []

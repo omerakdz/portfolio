@@ -17,18 +17,22 @@ export function DirectContact() {
         id="direct-contact-heading"
         className="font-mono text-xs uppercase tracking-widest text-muted-foreground md:col-span-3"
       >
-Liever mailen?
+        {siteConfig.email ? 'Liever mailen?' : 'Andere kanalen'}
       </h2>
 
       <div className="md:col-span-9">
-        <a
-          href={`mailto:${siteConfig.email}`}
-          className="break-all font-serif text-3xl transition-colors hover:text-signal md:text-5xl"
-        >
-          <span className="link-underline">{siteConfig.email}</span>
-        </a>
+        {siteConfig.email && (
+          <a
+            href={`mailto:${siteConfig.email}`}
+            className="break-all font-serif text-3xl transition-colors hover:text-signal md:text-5xl"
+          >
+            <span className="link-underline">{siteConfig.email}</span>
+          </a>
+        )}
 
-        <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground">
+        <ul
+          className={`${siteConfig.email ? 'mt-8 ' : ''}flex flex-wrap gap-x-8 gap-y-3 text-sm text-muted-foreground`}
+        >
           {otherChannels.map((channel) => (
             <li key={channel.label}>
               <a

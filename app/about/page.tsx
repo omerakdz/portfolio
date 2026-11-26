@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 
+import { AISkills } from '@/components/about/AISkills'
 import { TechStack } from '@/components/about/TechStack'
 import { Volunteering } from '@/components/about/Volunteering'
 import { WhoIAm } from '@/components/about/WhoIAm'
@@ -34,6 +35,7 @@ export default function AboutPage() {
 
         <WhoIAm />
         <TechStack />
+        <AISkills />
         <WorkApproach />
         <Volunteering />
       </PageContainer>

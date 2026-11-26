@@ -47,7 +47,8 @@ export function ProjectItem({ project, number, layout }: ProjectItemProps) {
           {String(number).padStart(2, '0')}
         </span>
         <span>
-          {project.category} · {project.year}
+          {project.category}
+          {project.year && ` · ${project.year}`}
         </span>
       </p>
 
@@ -87,12 +88,14 @@ export function ProjectItem({ project, number, layout }: ProjectItemProps) {
               <ProjectDetails paragraphs={project.details} />
             )}
 
-            <dl className="border-t pt-4 text-sm">
-              <dt className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
-                Gemaakt met
-              </dt>
-              <dd className="mt-2">{project.technologies.join(' · ')}</dd>
-            </dl>
+            {project.technologies.length > 0 && (
+              <dl className="border-t pt-4 text-sm">
+                <dt className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                  Gemaakt met
+                </dt>
+                <dd className="mt-2">{project.technologies.join(' · ')}</dd>
+              </dl>
+            )}
 
             <ProjectLinks
               liveUrl={project.liveUrl}

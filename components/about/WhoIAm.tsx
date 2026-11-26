@@ -10,27 +10,17 @@ export function WhoIAm() {
     >
       <div className="space-y-6 text-pretty text-lg leading-relaxed">
         <p className="font-serif text-2xl leading-snug">
-          Ik ben [JOUW NAAM], student [OPLEIDING] aan [SCHOOL] in België. [JOUW
-          BIO]
+          Ik ben Ömer Akdeniz, 22 jaar, en geboren op 12 augustus 2004 in Lier,
+          België. Ik studeer Graduaat Programmeren aan AP Hogeschool.
         </p>
         <p>
-          Het meeste wat ik maak is voor het web. Front-ends bouw ik met React
-          en Next.js, en als een project een echte back-end nodig heeft, werk ik
-          met C# en ASP.NET. Ik vind vooral het punt boeiend waar die twee
-          samenkomen: een API ontwerpen die prettig is om mee te werken, en daar
-          een interface op bouwen die vanzelf spreekt.
+          Ik zit in mijn laatste jaar en heb nog één vak af te ronden. Na de
+          examens in januari 2027 rond ik mijn opleiding af.
         </p>
         <p className="text-muted-foreground">
-          Wat me het meest interesseert, is software die een specifieke groep
-          mensen helpt om iets met minder moeite te doen. Reservatietools,
-          dashboards, kleine websites voor lokale zaken. Niets spectaculairs,
-          maar wel het soort dingen dat je mist als het er niet is.
-        </p>
-        <p className="text-muted-foreground">
-          Ik leer het best door te doen. Als ik iets nieuws oppik, lees ik de
-          documentatie, maak ik er een klein project mee, breek ik het, en lees
-          ik de documentatie opnieuw. Onderweg hou ik notities bij, vooral zodat
-          ik later niet twee keer hetzelfde probleem moet oplossen.
+          Op deze website vind je onder andere werk voor PANORA en ENSGroup.
+          Daar vertel ik kort wat de websites doen en toon ik een beeld van het
+          resultaat.
         </p>
       </div>
 
@@ -45,8 +35,7 @@ export function WhoIAm() {
           Momenteel
         </h3>
         <p className="mt-3 leading-relaxed">
-          [WAAR JE NU MEE BEZIG BENT, BIJVOORBEELD: beter worden in het testen
-          van ASP.NET API&apos;s en meer leren over webbeveiliging.]
+          Ik rond mijn laatste vak af en werk mijn portfolio verder uit.
         </p>
       </aside>
     </AboutSection>

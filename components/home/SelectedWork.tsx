@@ -31,15 +31,21 @@ export function SelectedWork() {
               <span className="font-serif text-2xl transition-colors group-hover:text-signal md:col-span-5 md:text-3xl">
                 {project.title}
               </span>
-              <span className="font-mono text-xs text-muted-foreground md:order-last md:col-span-1 md:text-right">
-                {project.year}
-              </span>
+              {project.year && (
+                <span className="font-mono text-xs text-muted-foreground md:order-last md:col-span-1 md:text-right">
+                  {project.year}
+                </span>
+              )}
               <span className="col-start-2 col-end-4 text-sm text-muted-foreground md:col-span-5 md:col-start-auto">
                 {project.category}
-                <span className="mx-2" aria-hidden="true">
-                  —
-                </span>
-                {project.technologies.join(' · ')}
+                {project.technologies.length > 0 && (
+                  <>
+                    <span className="mx-2" aria-hidden="true">
+                      —
+                    </span>
+                    {project.technologies.join(' · ')}
+                  </>
+                )}
               </span>
             </Link>
           </li>

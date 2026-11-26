@@ -4,7 +4,15 @@ import { siteConfig } from '@/lib/site-config'
 const footerLinks = [
   { label: 'LinkedIn', href: siteConfig.links.linkedin, external: true },
   { label: 'GitHub', href: siteConfig.links.github, external: true },
-  { label: 'E-mail', href: `mailto:${siteConfig.email}`, external: false },
+  ...(siteConfig.email
+    ? [
+        {
+          label: 'E-mail',
+          href: `mailto:${siteConfig.email}`,
+          external: false,
+        },
+      ]
+    : []),
 ]
 
 export function Footer() {

@@ -1,22 +1,19 @@
-import { FileText } from 'lucide-react'
-
 import { GithubIcon, LinkedinIcon } from '@/components/icons/brand-icons'
 import type { NavItem, SocialLink } from '@/lib/types'
 
-// Vervang elke [WAARDE TUSSEN HAKEN] door je eigen gegevens.
 export const siteConfig = {
-  name: '[JOUW NAAM]',
-  initials: '[JN]',
-  role: 'Student [OPLEIDING]',
-  location: 'België',
-  tagline: 'Student [OPLEIDING] in België. Ik leer bouwen door te bouwen.',
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '[E-MAIL]',
+  name: 'Ömer Akdeniz',
+  initials: 'ÖA',
+  role: 'Laatstejaarsstudent Graduaat Programmeren',
+  location: 'Lier, België',
+  tagline:
+    'Laatstejaarsstudent Graduaat Programmeren aan AP Hogeschool. Ik bouw graag digitale oplossingen die duidelijk en gebruiksvriendelijk zijn.',
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
   profileImage: '/images/profile.png',
-  profileImageAlt: 'Portret van [JOUW NAAM]',
+  profileImageAlt: 'Profielfoto van Ömer Akdeniz',
   links: {
-    cv: '[CV URL]',
-    linkedin: '[LINKEDIN URL]',
-    github: '[GITHUB URL]',
+    linkedin: 'https://www.linkedin.com/in/%C3%B6mer-akdeniz/',
+    github: 'https://github.com/',
   },
 }
 
@@ -24,11 +21,11 @@ export const navItems: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Over mij', href: '/about' },
   { label: 'Projecten', href: '/projects' },
+  { label: 'Lesverslagen', href: '/lesverslagen' },
   { label: 'Contact', href: '/contact' },
 ]
 
 export const socialLinks: SocialLink[] = [
-  { label: 'CV', href: siteConfig.links.cv, icon: FileText },
   { label: 'LinkedIn', href: siteConfig.links.linkedin, icon: LinkedinIcon },
   { label: 'GitHub', href: siteConfig.links.github, icon: GithubIcon },
 ]

@@ -5,7 +5,7 @@ export function WorkApproach() {
   return (
     <AboutSection
       id="how-i-work"
-      number="03"
+      number="04"
       label="Hoe ik werk"
       title="Een paar gewoontes waar ik me aan probeer te houden."
     >

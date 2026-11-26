@@ -21,15 +21,15 @@ function getLayout(index: number): ProjectLayout {
 }
 
 export function ProjectList({ projects }: ProjectListProps) {
-  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('All')
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('Alle')
 
   const categories: CategoryFilter[] = [
-    'All',
+    'Alle',
     ...new Set(projects.map((project) => project.category)),
   ]
 
   const visibleProjects =
-    activeCategory === 'All'
+    activeCategory === 'Alle'
       ? projects
       : projects.filter((project) => project.category === activeCategory)
 

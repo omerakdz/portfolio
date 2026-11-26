@@ -11,7 +11,9 @@ function getStatus(state: FormState, isConfigured: boolean) {
   if (!isConfigured) {
     return {
       tone: 'muted',
-      message: `Het formulier is nog niet gekoppeld. Mail me intussen gerust rechtstreeks op ${siteConfig.email}.`,
+      message: siteConfig.email
+        ? `Het formulier is nog niet gekoppeld. Mail me intussen gerust rechtstreeks op ${siteConfig.email}.`
+        : 'Het formulier is nog niet gekoppeld. Neem intussen gerust contact op via LinkedIn.',
     }
   }
   if (state === 'success') {
@@ -23,7 +25,9 @@ function getStatus(state: FormState, isConfigured: boolean) {
   if (state === 'error') {
     return {
       tone: 'error',
-      message: `Er ging iets mis bij het versturen. Probeer het opnieuw, of mail me op ${siteConfig.email}.`,
+      message: siteConfig.email
+        ? `Er ging iets mis bij het versturen. Probeer het opnieuw, of mail me op ${siteConfig.email}.`
+        : 'Er ging iets mis bij het versturen. Probeer het opnieuw, of neem contact op via LinkedIn.',
     }
   }
   return null

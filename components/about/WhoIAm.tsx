@@ -18,8 +18,8 @@ export function WhoIAm() {
           examens in januari 2027 rond ik mijn opleiding af.
         </p>
         <p className="text-muted-foreground">
-          Op deze website vind je onder andere werk voor PANORA en ENSGroup.
-          Daar vertel ik kort wat de websites doen en toon ik een beeld van het
+          Op deze portfolio laat ik mijn projecten en vaardigheden zien.
+          Daar vertel ik kort wat bv. de websites doen en toon ik een beeld van het
           resultaat.
         </p>
       </div>
@@ -35,7 +35,8 @@ export function WhoIAm() {
           Momenteel
         </h3>
         <p className="mt-3 leading-relaxed">
-          Ik rond mijn laatste vak af en werk mijn portfolio verder uit.
+          Ik rond mijn laatste vak af werk als student in een fabriek en blijf ondertussen mijn portfolio verder uitwerken.
+          Ben nu ook 2-3 maanden bezig met vrijwilligerswerk: les geven aan kinderen rond de 10 jaar over computers en het internet (meer informatie vind je bij .5 en of van boven bij "vrijwilligerswerk".).
         </p>
       </aside>
     </AboutSection>

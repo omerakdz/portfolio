@@ -1,31 +1,31 @@
-import { GithubIcon, LinkedinIcon } from '@/components/icons/brand-icons'
-import type { NavItem, SocialLink } from '@/lib/types'
+import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
+import type { NavItem, SocialLink } from "@/lib/types";
 
 export const siteConfig = {
-  name: 'Ömer Akdeniz',
-  initials: 'ÖA',
-  role: 'Laatstejaarsstudent Graduaat Programmeren',
-  location: 'Lier, België',
+  name: "Ömer Akdeniz",
+  initials: "ÖA",
+  role: "Laatstejaarsstudent Graduaat Programmeren",
+  location: "Lier, België",
   tagline:
-    'Laatstejaarsstudent Graduaat Programmeren aan AP Hogeschool. Ik bouw graag digitale oplossingen die duidelijk en gebruiksvriendelijk zijn.',
+    "Laatstejaarsstudent Graduaat Programmeren aan AP Hogeschool. Ik bouw graag digitale oplossingen die duidelijk en gebruiksvriendelijk zijn.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
-  profileImage: '/images/profile.png',
-  profileImageAlt: 'Profielfoto van Ömer Akdeniz',
+  profileImage: "/images/profile.png",
+  profileImageAlt: "Profielfoto van Ömer Akdeniz",
   links: {
-    linkedin: 'https://www.linkedin.com/in/%C3%B6mer-akdeniz/',
-    github: 'https://github.com/',
+    linkedin: "https://www.linkedin.com/in/%C3%B6mer-akdeniz/",
+    github: "https://github.com/",
   },
-}
+};
 
 export const navItems: NavItem[] = [
-  { label: 'Home', href: '/' },
-  { label: 'Over mij', href: '/about' },
-  { label: 'Projecten', href: '/projects' },
-  { label: 'Lesverslagen', href: '/lesverslagen' },
-  { label: 'Contact', href: '/contact' },
-]
+  { label: "Home", href: "/" },
+  { label: "Over mij", href: "/about" },
+  { label: "Projecten", href: "/projects" },
+  { label: "vrijwilligerswerk", href: "/lesverslagen" },
+  { label: "Contact", href: "/contact" },
+];
 
 export const socialLinks: SocialLink[] = [
-  { label: 'LinkedIn', href: siteConfig.links.linkedin, icon: LinkedinIcon },
-  { label: 'GitHub', href: siteConfig.links.github, icon: GithubIcon },
-]
+  { label: "LinkedIn", href: siteConfig.links.linkedin, icon: LinkedinIcon },
+  { label: "GitHub", href: siteConfig.links.github, icon: GithubIcon },
+];

@@ -25,6 +25,19 @@ export function AISkills() {
           ChatGPT, Claude en Gemini mijn manier van werken beschrijven.
         </p>
 
+        <details className="group border-t pt-5">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted-foreground marker:hidden">
+            Gebruikte prompt
+            <ChevronDown
+              className="size-4 shrink-0 transition-transform group-open:rotate-180"
+              aria-hidden="true"
+            />
+          </summary>
+          <blockquote className="mt-4 border-l-2 border-signal pl-5 text-sm leading-relaxed text-muted-foreground">
+            {prompt}
+          </blockquote>
+        </details>
+
         <article className="border bg-card/50 p-5 md:p-7">
           <header className="flex items-center gap-4">
             <span className="flex size-12 shrink-0 items-center justify-center border bg-background text-emerald-700 dark:text-emerald-300">
@@ -345,18 +358,7 @@ export function AISkills() {
           </details>
         </article>
 
-        <details className="group border-t pt-5">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted-foreground marker:hidden">
-            Gebruikte prompt
-            <ChevronDown
-              className="size-4 shrink-0 transition-transform group-open:rotate-180"
-              aria-hidden="true"
-            />
-          </summary>
-          <blockquote className="mt-4 border-l-2 border-signal pl-5 text-sm leading-relaxed text-muted-foreground">
-            {prompt}
-          </blockquote>
-        </details>
+
       </div>
     </AboutSection>
   )

@@ -1,4 +1,5 @@
 import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
+import { FileTextIcon } from "lucide-react";
 import type { NavItem, SocialLink } from "@/lib/types";
 
 export const siteConfig = {
@@ -9,11 +10,12 @@ export const siteConfig = {
   tagline:
     "Laatstejaarsstudent Graduaat Programmeren aan AP Hogeschool. Ik bouw graag digitale oplossingen die duidelijk en gebruiksvriendelijk zijn.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
-  profileImage: "/images/profile.png",
+  profileImage: "/images/personal_picture.jpeg",
   profileImageAlt: "Profielfoto van Ömer Akdeniz",
   links: {
     linkedin: "https://www.linkedin.com/in/%C3%B6mer-akdeniz/",
-    github: "https://github.com/",
+    github: "https://github.com/omerakdz",
+    CV: "/files/CV_Akdeniz_Omer_2026.pdf",
   },
 };
 
@@ -28,4 +30,5 @@ export const navItems: NavItem[] = [
 export const socialLinks: SocialLink[] = [
   { label: "LinkedIn", href: siteConfig.links.linkedin, icon: LinkedinIcon },
   { label: "GitHub", href: siteConfig.links.github, icon: GithubIcon },
+  { label: "CV", href: siteConfig.links.CV, icon: FileTextIcon },
 ];

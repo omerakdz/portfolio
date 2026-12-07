@@ -2,10 +2,7 @@
 
 import { useState } from 'react'
 
-import {
-  ProjectItem,
-  type ProjectLayout,
-} from '@/components/projects/ProjectItem'
+import { ProjectItem } from '@/components/projects/ProjectItem'
 import type { Project, ProjectCategory } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -14,11 +11,6 @@ interface ProjectListProps {
 }
 
 type CategoryFilter = ProjectCategory | 'Alle'
-
-function getLayout(index: number): ProjectLayout {
-  if (index === 0) return 'feature'
-  return index % 2 === 1 ? 'image-right' : 'image-left'
-}
 
 export function ProjectList({ projects }: ProjectListProps) {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>('Alle')
@@ -68,12 +60,11 @@ export function ProjectList({ projects }: ProjectListProps) {
       </p>
 
       <div className="flex flex-col gap-24 md:gap-32">
-        {visibleProjects.map((project, index) => (
+        {visibleProjects.map((project) => (
           <ProjectItem
             key={project.slug}
             project={project}
             number={projects.indexOf(project) + 1}
-            layout={getLayout(index)}
           />
         ))}
       </div>

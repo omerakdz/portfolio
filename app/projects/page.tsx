@@ -8,7 +8,7 @@ import { projects } from '@/lib/projects'
 export const metadata: Metadata = {
   title: 'Projecten',
   description:
-    'Professionele websites waaraan ik heb meegewerkt, met uitleg en screenshots.',
+    'Websites en interactieve projecten waaraan ik heb meegewerkt, met uitleg en screenshots.',
 }
 
 export default function ProjectsPage() {
@@ -19,14 +19,15 @@ export default function ProjectsPage() {
           eyebrow="Projecten"
           title={
             <>
-              Websites die ik <em className="text-signal">mee bouwde.</em>
+              Websites en digitale projecten die ik{' '}
+              <em className="text-signal">mee bouwde.</em>
             </>
           }
         >
           <p>
-            Een selectie van professionele projecten voor PANORA en ENSGroup.
-            Per project vind je een korte toelichting en een link naar de live
-            website.
+            Een selectie van websites en interactieve projecten. Per project
+            lees je wat het doet, welke onderdelen ik bouwde en wat de huidige
+            status is.
           </p>
         </PageIntro>
 

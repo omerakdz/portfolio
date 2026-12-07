@@ -18,9 +18,10 @@ export function WhoIAm() {
           examens in januari 2027 rond ik mijn opleiding af.
         </p>
         <p className="text-muted-foreground">
-          Op deze portfolio laat ik mijn projecten en vaardigheden zien.
-          Daar vertel ik kort wat bv. de websites doen en toon ik een beeld van het
-          resultaat.
+          Op deze portfolio laat ik mijn projecten en vaardigheden zien. Ik
+          licht toe wat de websites doen en toon hoe het resultaat eruitziet.
+          Ik ben op zoek naar werk waar ik als programmeur kan bijdragen en
+          blijven groeien.
         </p>
       </div>
 
@@ -35,8 +36,15 @@ export function WhoIAm() {
           Momenteel
         </h3>
         <p className="mt-3 leading-relaxed">
-          Ik rond mijn laatste vak af werk als student in een fabriek en blijf ondertussen mijn portfolio verder uitwerken.
-          Ben nu ook 2-3 maanden bezig met vrijwilligerswerk: les geven aan kinderen rond de 10 jaar over computers en het internet (meer informatie vind je bij .5 en of van boven bij "vrijwilligerswerk".).
+          Ik rond mijn laatste vak af en werk daarnaast als jobstudent in een
+          fabriek. Sinds 2 à 3 maanden geef ik vrijwilligerslessen aan kinderen
+          van ongeveer 10 jaar over computers en het internet. Ik ben op zoek
+          naar werk waar ik mijn programmeervaardigheden kan inzetten en
+          verder ontwikkelen. Meer over de lessen lees je bij{' '}
+          <a className="link-underline" href="#community">
+            vrijwilligerswerk
+          </a>
+          .
         </p>
       </aside>
     </AboutSection>

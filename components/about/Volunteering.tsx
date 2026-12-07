@@ -14,7 +14,10 @@ export function Volunteering() {
       title="Vrijwilligerswerk."
     >
       <p className="text-pretty text-lg leading-relaxed">
-        Digitale vaardigheden voor jongeren bijbrengen en hen helpen veilig en verantwoord met technologie om te gaan.
+        Om de twee weken geef ik jongeren digitale vaardigheden mee en help ik
+        hen veilig en verantwoord met technologie om te gaan. Soms gaat een les
+        niet door, bijvoorbeeld wanneer het bestuur een activiteit organiseert
+        of door persoonlijke omstandigheden.
       </p>
 
       {volunteeringEntries.length > 0 ? (

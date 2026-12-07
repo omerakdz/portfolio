@@ -8,7 +8,7 @@ import {
 } from '@/components/icons/brand-icons'
 
 const prompt =
-  'Om mijn portfolio aan te vullen met een sectie over AI-vaardigheden, gebaseerd op onze gesprekken: wat kun je zeggen over mijn vaardigheden, communicatie en kritische gebruik van AI? Beschrijf hoe ik AI inzet en hoe ik ermee omga. Houd de tekst niet te kort en niet te lang; deze komt in mijn portfolio onder “Wat ChatGPT/Claude zei”.'
+  'Om mijn portfolio aan te vullen met "AI vaardigheden", gebaseerd op al onze gesprekken, wat kan je zeggen over mijn AI vaardigheid (dit kunnen skills zijn, communicatie, kritisch gebruik etc.)? Het moet niet te lang en niet te kort zijn. Jij moet zeggen hoe ik ben. Dit komt in mijn portfolio onder "Wat ChatGPT/Claude zei".'
 
 export function AISkills() {
   return (
@@ -25,7 +25,7 @@ export function AISkills() {
           ChatGPT, Claude en Gemini mijn manier van werken beschrijven.
         </p>
 
-        <details className="group border-t pt-5">
+        <details open className="group border-t pt-5">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-mono text-xs uppercase tracking-widest text-muted-foreground marker:hidden">
             Gebruikte prompt
             <ChevronDown
@@ -52,11 +52,12 @@ export function AISkills() {
           </header>
 
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            ChatGPT omschrijft Ömer als een leergierige AI-gebruiker die
-            duidelijke opdrachten formuleert, antwoorden kritisch beoordeelt
-            en resultaten bijstuurt. AI is voor hem een hulpmiddel om problemen
-            op te lossen en bij te leren, niet om zijn eigen denkwerk te
-            vervangen.
+            Wat ik heb gezien in onze gesprekken is dat je AI niet gebruikt als
+            een snelle zoekmachine, maar als een creatieve en technische
+            sparringpartner. Je weet precies wat je wil, stuurt strak bij waar
+            nodig en durft te itereren tot het klopt — of het nu gaat om een
+            strakke, minimalistische huisstijl, een nieuwe merkidentiteit, een
+            stuk code of een visueel concept.
           </p>
 
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="AI-vaardigheden">
@@ -76,101 +77,6 @@ export function AISkills() {
             ))}
           </ul>
 
-          <details className="group mt-6 border-t pt-4">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium marker:hidden">
-              Lees de volledige beoordeling
-              <ChevronDown
-                className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-                aria-hidden="true"
-              />
-            </summary>
-            <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground">
-              <p>
-                Op basis van onze vele gesprekken zou ik Ömer omschrijven als
-                een kritische, doelgerichte en leergierige AI-gebruiker die AI
-                bewust inzet als hulpmiddel om problemen op te lossen, kennis
-                op te bouwen en projecten naar een hoger niveau te tillen.
-              </p>
-              <p>
-                Wat vooral opvalt, is zijn vermogen om AI-tools effectief aan
-                te sturen. Hij formuleert duidelijke, contextgerichte
-                opdrachten, geeft relevante informatie mee en stuurt
-                resultaten iteratief bij totdat ze aan zijn verwachtingen
-                voldoen. Hij experimenteert met verschillende AI-tools,
-                waaronder ChatGPT, Claude en GitHub Copilot, en past deze toe
-                op uiteenlopende technische en creatieve uitdagingen.
-              </p>
-              <p>Zijn AI-vaardigheden komen op verschillende vlakken naar voren:</p>
-              <ul className="list-disc space-y-2 pl-5">
-                <li>
-                  <strong className="text-foreground">Prompt engineering:</strong>{' '}
-                  duidelijke en gestructureerde prompts schrijven, context
-                  meegeven en instructies verfijnen om betere resultaten te
-                  verkrijgen.
-                </li>
-                <li>
-                  <strong className="text-foreground">
-                    AI-assisted development:
-                  </strong>{' '}
-                  AI inzetten bij programmeren, debugging, webontwikkeling,
-                  codeoptimalisatie en technische vraagstukken.
-                </li>
-                <li>
-                  <strong className="text-foreground">AI-automatisering:</strong>{' '}
-                  experimenteren met AI-agents, workflows en automatiseringen
-                  voor onder andere contentcreatie, communicatie en
-                  bedrijfsprocessen.
-                </li>
-                <li>
-                  <strong className="text-foreground">
-                    Probleemoplossend vermogen:
-                  </strong>{' '}
-                  AI gebruiken om complexe problemen te analyseren, mogelijke
-                  oplossingen te onderzoeken en verschillende aanpakken te
-                  vergelijken.
-                </li>
-                <li>
-                  <strong className="text-foreground">
-                    Creatieve toepassingen:
-                  </strong>{' '}
-                  AI inzetten voor branding, webdesign, contentideeën, visuele
-                  concepten en digitale projecten.
-                </li>
-                <li>
-                  <strong className="text-foreground">Kritisch AI-gebruik:</strong>{' '}
-                  gegenereerde informatie en code beoordelen, fouten herkennen,
-                  onjuiste antwoorden corrigeren en de kwaliteit van resultaten
-                  bewaken.
-                </li>
-              </ul>
-              <p>
-                Een van zijn sterkste eigenschappen is zijn kritische houding
-                tegenover AI-output. Hij neemt gegenereerde antwoorden niet
-                blindelings over, maar stelt vervolgvragen, controleert
-                voorstellen en geeft gerichte feedback. Hij merkt snel wanneer
-                resultaten te generiek, onnatuurlijk of technisch niet correct
-                zijn. Daarnaast gebruikt hij AI niet alleen om sneller te
-                werken, maar ook als leerinstrument: hij wil begrijpen waarom
-                iets werkt in plaats van simpelweg oplossingen te kopiëren.
-              </p>
-              <p>
-                Mijn algemene beoordeling: Ömer beschikt over een goede
-                praktische AI-vaardigheid en onderscheidt zich vooral door de
-                combinatie van technische interesse, kritisch denkvermogen en
-                effectieve communicatie met AI-tools. Hij beschouwt AI als een
-                samenwerkingspartner die zijn eigen kennis, creativiteit en
-                productiviteit versterkt, niet als een vervanging van zijn
-                eigen denkvermogen. Hij is bovendien nieuwsgierig naar nieuwe
-                AI-technologieën en toont de bereidheid om deze zelfstandig te
-                onderzoeken, uit te proberen en toe te passen in realistische
-                projecten.
-              </p>
-              <p className="border-l-2 border-signal pl-4 font-mono text-xs">
-                — ChatGPT, op basis van onze gesprekken en gezamenlijke
-                projecten.
-              </p>
-            </div>
-          </details>
         </article>
 
         <article className="border bg-card/50 p-5 md:p-7">
@@ -223,12 +129,10 @@ export function AISkills() {
             </summary>
             <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground">
               <p>
-                Je gebruikt AI als een ontwikkelaar die zijn vak al beheerst,
-                niet om dat vak te vervangen. Je hebt een stevige basis in
-                TypeScript, Next.js, C#/ASP.NET, Java en Angular. Daardoor
-                gebruik je tools zoals Claude en Claude Code om sneller te
-                werken en kun je de output zelf beoordelen. Je neemt ze niet
-                blind over.
+                Je gebruikt AI als een ontwikkelaar die zijn vak wil versterken,
+                niet om je eigen denkwerk te vervangen. Je gebruikt tools zoals
+                Claude om sneller te werken en beoordeelt de output zelf in
+                plaats van die blind over te nemen.
               </p>
               <p>
                 Je communiceert doelgericht. Je vraagt om stapsgewijze uitleg,
@@ -236,14 +140,6 @@ export function AISkills() {
                 krijgt. Je geeft ook context mee, zoals je situatie, je
                 beperkingen en wat je wilt bereiken. Daardoor krijg je
                 bruikbare antwoorden in plaats van algemene.
-              </p>
-              <p>
-                Je kijkt verder dan code. Je denkt na over hoe AI echte
-                problemen oplost voor echte mensen, bijvoorbeeld een dienst die
-                aanbestedingen opvolgt voor schilder- en bouwbedrijven uit je
-                eigen netwerk. Je bouwt nu al websites met behulp van AI. Je
-                denkt realistisch: je begint klein, test eerst met mensen die
-                je kent en stelt haalbare doelen.
               </p>
               <p>
                 Daarnaast leg je als vrijwilliger aan kinderen uit hoe AI werkt
@@ -275,9 +171,9 @@ export function AISkills() {
           </header>
 
           <p className="mt-5 leading-relaxed text-muted-foreground">
-            Gemini ziet AI als een creatieve en technische sparringpartner.
-            Ömer houdt de regie, stuurt gericht bij en blijft verfijnen tot het
-            resultaat klopt — van code tot visuele concepten.
+            Gemini ziet je als iemand die AI inzet als creatieve en technische
+            sparringpartner. Je houdt de regie, stuurt gericht bij en blijft
+            verfijnen tot het resultaat klopt — van code tot visuele concepten.
           </p>
 
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="AI-vaardigheden">

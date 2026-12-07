@@ -29,8 +29,9 @@ export function Hero() {
 
         <p className="mt-8 max-w-md text-pretty text-lg leading-relaxed text-muted-foreground">
           Ik ben Ömer Akdeniz, laatstejaarsstudent Graduaat Programmeren aan AP
-          Hogeschool. Ik woon in Lier en toon hier enkele professionele
-          webprojecten waaraan ik heb meegewerkt.
+          Hogeschool uit Lier. Ik ben op zoek naar werk waar ik mijn
+          programmeervaardigheden kan inzetten en verder ontwikkelen. Hier vind
+          je een selectie van de webprojecten waaraan ik heb meegewerkt.
         </p>
 
         <div className="mt-10">

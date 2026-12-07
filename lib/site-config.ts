@@ -8,7 +8,7 @@ export const siteConfig = {
   role: "Laatstejaarsstudent Graduaat Programmeren",
   location: "Lier, België",
   tagline:
-    "Laatstejaarsstudent Graduaat Programmeren aan AP Hogeschool. Ik bouw graag digitale oplossingen die duidelijk en gebruiksvriendelijk zijn.",
+    "Afstuderend programmeur aan AP Hogeschool en op zoek naar werk. Ik bouw graag digitale oplossingen die duidelijk en gebruiksvriendelijk zijn.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
   profileImage: "/images/personal_picture.jpeg",
   profileImageAlt: "Profielfoto van Ömer Akdeniz",

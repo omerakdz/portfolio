@@ -20,7 +20,7 @@ export function ProjectImage({
   return (
     <div
       className={cn(
-        'relative aspect-[16/10] overflow-hidden border bg-muted',
+        'relative aspect-[21/10] overflow-hidden border bg-muted',
         className,
       )}
     >
@@ -30,7 +30,7 @@ export function ProjectImage({
         fill
         priority={priority}
         sizes={sizes}
-        className="object-cover object-top transition-transform duration-700 ease-out group-hover/project:scale-[1.015] group-hover/project:-translate-y-1"
+        className="object-contain"
       />
     </div>
   )

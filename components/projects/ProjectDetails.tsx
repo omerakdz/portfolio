@@ -7,11 +7,22 @@ import { cn } from '@/lib/utils'
 
 interface ProjectDetailsProps {
   paragraphs: string[]
+  highlights?: { title: string; description: string }[]
+  highlightsHeading?: string
+  noteLabel?: string
+  note?: string
 }
 
-export function ProjectDetails({ paragraphs }: ProjectDetailsProps) {
+export function ProjectDetails({
+  paragraphs,
+  highlights,
+  highlightsHeading,
+  noteLabel,
+  note,
+}: ProjectDetailsProps) {
   const [isOpen, setIsOpen] = useState(false)
   const contentId = useId()
+  const highlightsId = useId()
 
   return (
     <div>
@@ -28,6 +39,34 @@ export function ProjectDetails({ paragraphs }: ProjectDetailsProps) {
             {paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
+            {highlights && highlights.length > 0 && (
+              <section aria-labelledby={highlightsId}>
+                <h3
+                  id={highlightsId}
+                  className="mb-3 font-medium text-foreground"
+                >
+                  {highlightsHeading ?? 'Belangrijkste implementaties'}
+                </h3>
+                <ul className="list-disc space-y-2 pl-5 marker:text-signal">
+                  {highlights.map((highlight) => (
+                    <li key={highlight.title}>
+                      <strong className="text-foreground">
+                        {highlight.title}:
+                      </strong>{' '}
+                      {highlight.description}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+            {note && (
+              <p className="border-l-2 border-signal pl-4 text-sm">
+                <strong className="text-foreground">
+                  {noteLabel ?? 'Opmerking'}:
+                </strong>{' '}
+                {note}
+              </p>
+            )}
           </div>
         </div>
       </div>

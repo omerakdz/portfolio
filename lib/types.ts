@@ -19,7 +19,7 @@ export type ProjectCategory =
   | 'Persoonlijk'
   | 'Bijproject'
 
-export interface Project {
+interface ProjectBase {
   slug: string
   title: string
   year?: string
@@ -27,11 +27,24 @@ export interface Project {
   role: string
   summary: string
   details?: string[]
-  image: string
-  imageAlt: string
+  highlights?: ProjectHighlight[]
+  highlightsHeading?: string
+  noteLabel?: string
+  note?: string
   technologies: string[]
   liveUrl?: string
   githubUrl?: string
+}
+
+export type Project = ProjectBase &
+  (
+    | { image: string; imageAlt: string; video?: never }
+    | { video: string; image?: never; imageAlt?: never }
+  )
+
+export interface ProjectHighlight {
+  title: string
+  description: string
 }
 
 export interface TechnologyGroup {

@@ -14,23 +14,31 @@ interface LessonVideo {
   title: string
 }
 
+interface LessonDocument {
+  src: string
+  title: string
+  type: 'PDF' | 'PowerPoint' | 'Word'
+}
+
 interface LessonUpdate {
   slug: string
   date: string
   dateLabel: string
   title: string
+  subtitle: string
   summary: string
   photos?: LessonPhoto[]
   videos?: LessonVideo[]
+  documents?: LessonDocument[]
 }
 
-// Voeg nieuwe verslagen bovenaan toe; plaats foto's en video's in public/lessen/.
+// Voeg nieuwe verslagen bovenaan toe; plaats lesmateriaal in public/vrijwilligerswerk/.
 const lessonUpdates: LessonUpdate[] = []
 
 export const metadata: Metadata = {
   title: 'Lesverslagen',
   description:
-    'Terugblikken op IT-lessen voor jongeren, met uitleg, foto’s en video’s.',
+    'Terugblikken op IT-lessen voor jongeren, met uitleg, foto’s, video’s en lesmateriaal.',
 }
 
 export default function LessonReportsPage() {
@@ -46,8 +54,10 @@ export default function LessonReportsPage() {
           }
         >
           <p>
-            Na elke les plaats ik hier een kort verslag met de onderwerpen die
-            aan bod kwamen, aangevuld met foto’s of video’s.
+            Om de twee weken geef ik les. Soms gaat een les niet door,
+            bijvoorbeeld omdat het bestuur iets organiseert of door
+            persoonlijke omstandigheden. Hier vind je per les een verslag met
+            foto’s, video’s en documenten zoals presentaties en werkbladen.
           </p>
         </PageIntro>
 
@@ -59,15 +69,22 @@ export default function LessonReportsPage() {
                 id={lesson.slug}
                 className="scroll-mt-24 border-t pt-6"
               >
-                <time
-                  dateTime={lesson.date}
-                  className="font-mono text-xs uppercase tracking-widest text-muted-foreground"
-                >
-                  {lesson.dateLabel}
-                </time>
-                <h2 className="mt-3 font-serif text-3xl md:text-4xl">
-                  {lesson.title}
-                </h2>
+                <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <h2 className="font-serif text-3xl md:text-4xl">
+                      {lesson.title}
+                    </h2>
+                    <p className="mt-2 text-pretty text-lg text-muted-foreground">
+                      {lesson.subtitle}
+                    </p>
+                  </div>
+                  <time
+                    dateTime={lesson.date}
+                    className="shrink-0 font-mono text-xs uppercase tracking-widest text-muted-foreground sm:pt-2"
+                  >
+                    {lesson.dateLabel}
+                  </time>
+                </header>
                 <p className="mt-4 max-w-3xl text-pretty leading-relaxed text-muted-foreground">
                   {lesson.summary}
                 </p>
@@ -111,6 +128,33 @@ export default function LessonReportsPage() {
                     ))}
                   </ul>
                 )}
+
+                {lesson.documents && lesson.documents.length > 0 && (
+                  <section
+                    aria-label={`Lesmateriaal: ${lesson.title}`}
+                    className="mt-8"
+                  >
+                    <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
+                      Lesmateriaal
+                    </h3>
+                    <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+                      {lesson.documents.map((document) => (
+                        <li key={document.src}>
+                          <a
+                            href={document.src}
+                            download
+                            className="flex h-full items-center justify-between gap-4 border bg-card/50 px-4 py-3 transition-colors hover:bg-muted"
+                          >
+                            <span className="text-sm">{document.title}</span>
+                            <span className="shrink-0 font-mono text-xs text-muted-foreground">
+                              {document.type}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
               </article>
             ))}
           </div>
@@ -134,8 +178,8 @@ export default function LessonReportsPage() {
               </h2>
               <p className="mt-4 max-w-2xl text-pretty leading-relaxed text-muted-foreground">
                 Hier lees je per les wat we hebben besproken en geleerd. Ik
-                voeg waar mogelijk foto’s en video’s toe, zodat je ook een
-                indruk krijgt van de activiteiten.
+                voeg waar mogelijk foto’s, video’s en lesmateriaal toe, zodat
+                je een indruk krijgt van de activiteiten en de inhoud.
               </p>
               <p className="mt-6 border-l-2 border-signal pl-5 text-sm leading-relaxed text-muted-foreground">
                 Beelden van leerlingen deel ik alleen met de nodige toestemming

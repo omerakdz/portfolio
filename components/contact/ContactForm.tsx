@@ -87,6 +87,7 @@ export function ContactForm() {
             type="text"
             autoComplete="name"
             required
+            disabled={isSubmitting}
             maxLength={contactLimits.name}
             value={values.name}
             onChange={handleChange}
@@ -106,6 +107,7 @@ export function ContactForm() {
             autoComplete="email"
             inputMode="email"
             required
+            disabled={isSubmitting}
             value={values.email}
             onChange={handleChange}
             aria-invalid={Boolean(errors.email)}
@@ -127,6 +129,7 @@ export function ContactForm() {
             name="subject"
             type="text"
             required
+            disabled={isSubmitting}
             maxLength={contactLimits.subject}
             value={values.subject}
             onChange={handleChange}
@@ -150,6 +153,7 @@ export function ContactForm() {
             name="message"
             rows={6}
             required
+            disabled={isSubmitting}
             maxLength={contactLimits.message}
             value={values.message}
             onChange={handleChange}

@@ -1,39 +1,30 @@
 import Image from 'next/image'
 import type { Metadata } from 'next'
+import { ArrowUpRight } from 'lucide-react'
+import { existsSync } from 'node:fs'
+import { join } from 'node:path'
 
 import { PageContainer } from '@/components/layout/PageContainer'
 import { PageIntro } from '@/components/ui/PageIntro'
+import { lesverslagen } from '@/lib/lesverslagen'
 
-interface LessonPhoto {
-  src: string
-  alt: string
-}
+const lessonUpdates = [...lesverslagen]
+  .sort((a, b) => a.nummer - b.nummer)
+  .map((lesson) => ({
+    ...lesson,
+    availableDownloads: lesson.downloads.filter((download) => {
+      const exists = existsSync(join(process.cwd(), 'public', download.href))
+      if (!exists) console.warn(`Lesmateriaal niet gevonden: ${download.href}`)
+      return exists
+    }),
+  }))
 
-interface LessonVideo {
-  src: string
-  title: string
-}
-
-interface LessonDocument {
-  src: string
-  title: string
-  type: 'PDF' | 'PowerPoint' | 'Word'
-}
-
-interface LessonUpdate {
-  slug: string
-  date: string
-  dateLabel: string
-  title: string
-  subtitle: string
-  summary: string
-  photos?: LessonPhoto[]
-  videos?: LessonVideo[]
-  documents?: LessonDocument[]
-}
-
-// Voeg nieuwe verslagen bovenaan toe; plaats lesmateriaal in public/vrijwilligerswerk/.
-const lessonUpdates: LessonUpdate[] = []
+const dateFormatter = new Intl.DateTimeFormat('nl-BE', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
 
 export const metadata: Metadata = {
   title: 'Lesverslagen',
@@ -72,26 +63,28 @@ export default function LessonReportsPage() {
                 <header className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <h2 className="font-serif text-3xl md:text-4xl">
-                      {lesson.title}
+                      {lesson.titel}
                     </h2>
-                    <p className="mt-2 text-pretty text-lg text-muted-foreground">
-                      {lesson.subtitle}
+                    <p className="mt-4 max-w-3xl border-l-2 border-signal pl-4 text-pretty text-lg font-medium leading-relaxed">
+                      {lesson.ondertitel}
                     </p>
                   </div>
                   <time
-                    dateTime={lesson.date}
+                    dateTime={lesson.datum}
                     className="shrink-0 font-mono text-xs uppercase tracking-widest text-muted-foreground sm:pt-2"
                   >
-                    {lesson.dateLabel}
+                    {dateFormatter.format(new Date(`${lesson.datum}T00:00:00Z`))}
                   </time>
                 </header>
-                <p className="mt-4 max-w-3xl text-pretty leading-relaxed text-muted-foreground">
-                  {lesson.summary}
-                </p>
+                <div className="mt-6 max-w-3xl space-y-4 text-pretty leading-relaxed text-muted-foreground">
+                  {lesson.samenvatting.map((paragraph, index) => (
+                    <p key={index}>{paragraph}</p>
+                  ))}
+                </div>
 
-                {lesson.photos && lesson.photos.length > 0 && (
+                {lesson.fotos.length > 0 && (
                   <ul className="mt-8 grid gap-4 sm:grid-cols-2">
-                    {lesson.photos.map((photo) => (
+                    {lesson.fotos.map((photo) => (
                       <li
                         key={photo.src}
                         className="relative aspect-[4/3] overflow-hidden border bg-muted"
@@ -101,53 +94,56 @@ export default function LessonReportsPage() {
                           alt={photo.alt}
                           fill
                           sizes="(min-width: 640px) 50vw, 100vw"
-                          className="object-cover"
+                          className="object-contain"
                         />
                       </li>
                     ))}
                   </ul>
                 )}
 
-                {lesson.videos && lesson.videos.length > 0 && (
+                {lesson.videos.length > 0 && (
                   <ul className="mt-8 grid gap-6">
                     {lesson.videos.map((video) => (
                       <li key={video.src}>
                         <video
                           controls
                           preload="metadata"
-                          aria-label={video.title}
+                          aria-label={video.alt}
                           className="aspect-video w-full border bg-muted"
                         >
                           <source src={video.src} />
                           Je browser ondersteunt deze video niet.
                         </video>
                         <p className="mt-2 text-sm text-muted-foreground">
-                          {video.title}
+                          {video.alt}
                         </p>
                       </li>
                     ))}
                   </ul>
                 )}
 
-                {lesson.documents && lesson.documents.length > 0 && (
+                {lesson.availableDownloads.length > 0 && (
                   <section
-                    aria-label={`Lesmateriaal: ${lesson.title}`}
+                    aria-label={`Lesmateriaal: ${lesson.titel}`}
                     className="mt-8"
                   >
                     <h3 className="font-mono text-xs uppercase tracking-widest text-muted-foreground">
                       Lesmateriaal
                     </h3>
                     <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-                      {lesson.documents.map((document) => (
-                        <li key={document.src}>
+                      {lesson.availableDownloads.map((document) => (
+                        <li key={document.href}>
                           <a
-                            href={document.src}
-                            download
+                            href={document.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
                             className="flex h-full items-center justify-between gap-4 border bg-card/50 px-4 py-3 transition-colors hover:bg-muted"
                           >
-                            <span className="text-sm">{document.title}</span>
-                            <span className="shrink-0 font-mono text-xs text-muted-foreground">
-                              {document.type}
+                            <span className="text-sm">{document.label}</span>
+                            <span className="flex shrink-0 items-center gap-2 font-mono text-xs text-muted-foreground">
+                              {{ pdf: 'PDF', pptx: 'PowerPoint', docx: 'Word' }[document.type]}
+                              <ArrowUpRight className="size-4" aria-hidden="true" />
+                              <span className="sr-only">(opent in een nieuw tabblad)</span>
                             </span>
                           </a>
                         </li>

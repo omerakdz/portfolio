@@ -9,7 +9,7 @@ export const siteConfig = {
   location: "Lier, België",
   tagline:
     "Afstuderend programmeur aan AP Hogeschool en op zoek naar werk. Ik bouw graag digitale oplossingen die duidelijk en gebruiksvriendelijk zijn.",
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL,
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim(),
   profileImage: "/images/personal_picture.jpeg",
   profileImageAlt: "Profielfoto van Ömer Akdeniz",
   links: {
